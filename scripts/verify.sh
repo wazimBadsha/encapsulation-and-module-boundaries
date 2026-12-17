@@ -24,9 +24,9 @@ echo "== Go: package API and tests =="
 )
 
 echo "== Go: external package access must fail =="
-mkdir -p "$TMP_DIR/go/account"
+mkdir -p "$TMP_DIR/account"
 cp "$ROOT/go/go.mod" "$TMP_DIR/go.mod"
-cp "$ROOT/go/account/account.go" "$TMP_DIR/go/account/account.go"
+cp "$ROOT/go/account/account.go" "$TMP_DIR/account/account.go"
 cp "$ROOT/go/negative/access.go.txt" "$TMP_DIR/main.go"
 if (cd "$TMP_DIR" && go run . >"$TMP_DIR/go-negative.log" 2>&1); then
   echo "ERROR: Go unexpectedly allowed access to an unexported field." >&2
