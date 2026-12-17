@@ -1,0 +1,17 @@
+package main
+
+import (
+	"fmt"
+
+	"github.com/wazimbadsha/encapsulation-and-module-boundaries/go/account"
+)
+
+func main() {
+	value, err := account.NewAccount(1_000)
+	if err != nil {
+		panic(err)
+	}
+
+	// Expected compiler error: balance is an unexported field.
+	fmt.Println(value.balance)
+}
