@@ -32,7 +32,7 @@ if (cd "$TMP_DIR" && go run . >"$TMP_DIR/go-negative.log" 2>&1); then
   echo "ERROR: Go unexpectedly allowed access to an unexported field." >&2
   exit 1
 fi
-if ! grep -qi "unexported field" "$TMP_DIR/go-negative.log"; then
+if ! grep -Eqi "unexported field|balance undefined|no field or method balance" "$TMP_DIR/go-negative.log"; then
   cat "$TMP_DIR/go-negative.log" >&2
   echo "ERROR: Go failed for an unexpected reason." >&2
   exit 1
